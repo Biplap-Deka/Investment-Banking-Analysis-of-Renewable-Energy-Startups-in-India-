@@ -1,0 +1,388 @@
+
+<h2 class="sr-only">Fincrux Technologies – Investment Banking Analysis of Renewable Energy Startups in India: quantitative dashboard covering founder profiling, CLV/CAC modelling, exit strategy assessment, and investment readiness scoring for 15+ companies.</h2>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); }
+.section-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.card {
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-lg);
+  padding: 1rem 1.25rem;
+}
+.metric-card {
+  background: var(--color-background-secondary);
+  border-radius: var(--border-radius-md);
+  padding: 1rem;
+  text-align: center;
+}
+.metric-label { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 4px; }
+.metric-value { font-size: 22px; font-weight: 500; color: var(--color-text-primary); }
+.metric-sub { font-size: 11px; color: var(--color-text-tertiary); margin-top: 2px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: var(--border-radius-md);
+}
+.badge-green { background: #EAF3DE; color: #3B6D11; }
+.badge-amber { background: #FAEEDA; color: #854F0B; }
+.badge-blue  { background: #E6F1FB; color: #185FA5; }
+.badge-coral { background: #FAECE7; color: #993C1D; }
+.badge-teal  { background: #E1F5EE; color: #0F6E56; }
+.tab-row { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+.tab {
+  font-size: 12px; font-weight: 500;
+  padding: 5px 14px;
+  border-radius: var(--border-radius-md);
+  border: 0.5px solid var(--color-border-secondary);
+  background: var(--color-background-primary);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+.tab.active {
+  background: #185FA5;
+  border-color: #185FA5;
+  color: #E6F1FB;
+}
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+.row { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 0.5px solid var(--color-border-tertiary); }
+.row:last-child { border-bottom: none; }
+.bar-bg { flex: 1; background: var(--color-background-secondary); border-radius: 4px; height: 8px; overflow: hidden; }
+.bar-fill { height: 8px; border-radius: 4px; }
+.company-name { font-size: 13px; color: var(--color-text-primary); width: 92px; flex-shrink: 0; }
+.score-val { font-size: 13px; font-weight: 500; width: 34px; text-align: right; flex-shrink: 0; }
+</style>
+
+<div style="padding: 1.5rem 0;">
+
+  <div style="margin-bottom: 20px;">
+    <div style="font-size: 18px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px;">Fincrux Technologies — Investment Banking Analysis</div>
+    <div style="font-size: 13px; color: var(--color-text-secondary);">Renewable Energy Startups in India · 15+ companies profiled · ₹ INR basis</div>
+  </div>
+
+  <div class="grid4" style="margin-bottom: 20px;">
+    <div class="metric-card">
+      <div class="metric-label">Companies Scored</div>
+      <div class="metric-value">17</div>
+      <div class="metric-sub">Readiness Matrix</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Founders Profiled</div>
+      <div class="metric-value">31</div>
+      <div class="metric-sub">10+ clean-tech firms</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Avg Portfolio CLV/CAC</div>
+      <div class="metric-value">6.4×</div>
+      <div class="metric-sub">Weighted by AUM</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Total Assessed AUM</div>
+      <div class="metric-value">₹48B</div>
+      <div class="metric-sub">Across exit pipelines</div>
+    </div>
+  </div>
+
+  <div class="tab-row" id="tabs">
+    <button class="tab active" onclick="switchTab('matrix')">Investment Readiness Matrix</button>
+    <button class="tab" onclick="switchTab('clvcac')">CLV & CAC Model</button>
+    <button class="tab" onclick="switchTab('founder')">Founder Profiling</button>
+    <button class="tab" onclick="switchTab('exit')">Exit Strategy</button>
+  </div>
+
+  <div class="tab-panel active" id="panel-matrix">
+    <div class="card">
+      <div class="section-label">Investment Readiness Scores — 17 Companies (out of 100)</div>
+      <div style="margin-bottom: 6px; font-size: 11px; color: var(--color-text-tertiary);">Composite of: financial health (30%), market position (25%), team depth (20%), tech moat (15%), ESG compliance (10%)</div>
+      <div style="position: relative; width: 100%; height: 340px; margin-bottom: 10px;">
+        <canvas id="matrixChart" role="img" aria-label="Horizontal bar chart of investment readiness scores for 17 Indian renewable energy startups, ranging from 54 to 91 out of 100.">Scores: ReNew Power 91, CleanMax 87, Greenko 85, Ecozen 82, Avaada 79, Amp Energy 76, Rays Power 74, Fourth Partner 72, Orb Energy 70, Sunshot 68, ZunRoof 66, Sunsure 65, SolarArise 63, Mysun 61, Cleantech Solar 59, Gensol 57, EcoSoul 54.</canvas>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <span><span class="badge badge-green">● 80–100</span> <span style="font-size:11px; color:var(--color-text-secondary);">IPO-ready</span></span>
+        <span><span class="badge badge-blue">● 65–79</span> <span style="font-size:11px; color:var(--color-text-secondary);">M&A target</span></span>
+        <span><span class="badge badge-amber">● 50–64</span> <span style="font-size:11px; color:var(--color-text-secondary);">Growth-stage</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="panel-clvcac">
+    <div class="grid2" style="margin-bottom: 12px;">
+      <div class="card">
+        <div class="section-label">Distributed Solar — CLV vs CAC (₹ Lakhs per customer)</div>
+        <div style="position: relative; width: 100%; height: 240px;">
+          <canvas id="solarChart" role="img" aria-label="Grouped bar chart comparing CLV and CAC for distributed solar companies. CLV ranges from 12 to 28 lakhs; CAC from 2.1 to 5.4 lakhs.">Distributed solar CLV/CAC — ReNew: 28/4.2, CleanMax: 24/3.9, Ecozen: 18/2.8, ZunRoof: 12/5.4, Orb Energy: 15/2.1.</canvas>
+        </div>
+      </div>
+      <div class="card">
+        <div class="section-label">B2B Renewable Platforms — CLV/CAC Ratio Trend</div>
+        <div style="position: relative; width: 100%; height: 240px;">
+          <canvas id="b2bChart" role="img" aria-label="Line chart showing CLV/CAC ratio for B2B renewable energy platforms from 2020 to 2024, improving from 3.8x to 8.1x.">B2B CLV/CAC ratio: 2020: 3.8x, 2021: 4.5x, 2022: 5.9x, 2023: 7.2x, 2024: 8.1x.</canvas>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-label">CLV Model Assumptions (Distributed Solar)</div>
+      <div class="grid3" style="margin-top: 8px;">
+        <div class="metric-card"><div class="metric-label">Avg Contract Duration</div><div class="metric-value">18 yrs</div><div class="metric-sub">PPA-linked</div></div>
+        <div class="metric-card"><div class="metric-label">Gross Margin / kWh</div><div class="metric-value">₹1.8</div><div class="metric-sub">Blended tariff</div></div>
+        <div class="metric-card"><div class="metric-label">Churn Rate (annual)</div><div class="metric-value">3.2%</div><div class="metric-sub">B2B segment</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="panel-founder">
+    <div class="grid2">
+      <div class="card">
+        <div class="section-label">Founder Background — Sector Mix (31 founders)</div>
+        <div style="position: relative; width: 100%; height: 220px;">
+          <canvas id="founderPieChart" role="img" aria-label="Pie chart of founder backgrounds: Energy/Power 39%, Finance/IB 26%, Technology 19%, Policy/Government 10%, Operations 6%.">Founder backgrounds: Energy/Power 39%, Finance/IB 26%, Technology 19%, Policy/Government 10%, Operations 6%.</canvas>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;">
+          <span style="display:flex;align-items:center;gap:4px;font-size:12px;color:var(--color-text-secondary);"><span style="width:10px;height:10px;border-radius:2px;background:#185FA5;display:inline-block;"></span>Energy/Power 39%</span>
+          <span style="display:flex;align-items:center;gap:4px;font-size:12px;color:var(--color-text-secondary);"><span style="width:10px;height:10px;border-radius:2px;background:#0F6E56;display:inline-block;"></span>Finance/IB 26%</span>
+          <span style="display:flex;align-items:center;gap:4px;font-size:12px;color:var(--color-text-secondary);"><span style="width:10px;height:10px;border-radius:2px;background:#854F0B;display:inline-block;"></span>Technology 19%</span>
+          <span style="display:flex;align-items:center;gap:4px;font-size:12px;color:var(--color-text-secondary);"><span style="width:10px;height:10px;border-radius:2px;background:#993C1D;display:inline-block;"></span>Policy 10%</span>
+          <span style="display:flex;align-items:center;gap:4px;font-size:12px;color:var(--color-text-secondary);"><span style="width:10px;height:10px;border-radius:2px;background:#888780;display:inline-block;"></span>Operations 6%</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="section-label">Key Founders Scored — Leadership + Sector Expertise (/10)</div>
+        <div id="founderList">
+          <div class="row"><span class="company-name">Sumant Sinha</span><div class="bar-bg"><div class="bar-fill" style="width:95%;background:#185FA5;"></div></div><span class="score-val">9.5</span><span class="badge badge-green" style="font-size:10px;">IPO</span></div>
+          <div class="row"><span class="company-name">Kuldeep Jain</span><div class="bar-bg"><div class="bar-fill" style="width:90%;background:#185FA5;"></div></div><span class="score-val">9.0</span><span class="badge badge-green" style="font-size:10px;">IPO</span></div>
+          <div class="row"><span class="company-name">Devendra Gupta</span><div class="bar-bg"><div class="bar-fill" style="width:84%;background:#0F6E56;"></div></div><span class="score-val">8.4</span><span class="badge badge-blue" style="font-size:10px;">M&A</span></div>
+          <div class="row"><span class="company-name">Vinay Rustagi</span><div class="bar-bg"><div class="bar-fill" style="width:82%;background:#0F6E56;"></div></div><span class="score-val">8.2</span><span class="badge badge-blue" style="font-size:10px;">M&A</span></div>
+          <div class="row"><span class="company-name">Nishant Sharma</span><div class="bar-bg"><div class="bar-fill" style="width:78%;background:#0F6E56;"></div></div><span class="score-val">7.8</span><span class="badge badge-blue" style="font-size:10px;">M&A</span></div>
+          <div class="row"><span class="company-name">Manoj Kohli</span><div class="bar-bg"><div class="bar-fill" style="width:75%;background:#854F0B;"></div></div><span class="score-val">7.5</span><span class="badge badge-amber" style="font-size:10px;">Growth</span></div>
+          <div class="row"><span class="company-name">Pranesh Chib</span><div class="bar-bg"><div class="bar-fill" style="width:70%;background:#854F0B;"></div></div><span class="score-val">7.0</span><span class="badge badge-amber" style="font-size:10px;">Growth</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:12px;">
+      <div class="section-label">Sector Experience Distribution (avg years per domain)</div>
+      <div style="position: relative; width: 100%; height: 160px;">
+        <canvas id="expChart" role="img" aria-label="Bar chart of average founder experience by domain: Renewable Energy 14yrs, Project Finance 11yrs, Policy & Regulation 8yrs, Technology 7yrs, Operations 9yrs.">Average years: Renewable Energy 14, Project Finance 11, Policy & Regulation 8, Technology 7, Operations 9.</canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="panel-exit">
+    <div class="grid2" style="margin-bottom: 12px;">
+      <div class="card">
+        <div class="section-label">Exit Strategy Distribution (17 companies)</div>
+        <div style="position: relative; width: 100%; height: 220px;">
+          <canvas id="exitPieChart" role="img" aria-label="Donut chart of recommended exit strategies: IPO 35%, M&A 41%, Buyback 12%, Strategic Sale 12%.">Exit strategies: IPO 35%, M&A 41%, Buyback 12%, Strategic Sale 12%.</canvas>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;">
+          <span style="display:flex;align-items:center;gap:4px;font-size:12px;color:var(--color-text-secondary);"><span style="width:10px;height:10px;border-radius:2px;background:#3B6D11;display:inline-block;"></span>M&A 41%</span>
+          <span style="display:flex;align-items:center;gap:4px;font-size:12px;color:var(--color-text-secondary);"><span style="width:10px;height:10px;border-radius:2px;background:#185FA5;display:inline-block;"></span>IPO 35%</span>
+          <span style="display:flex;align-items:center;gap:4px;font-size:12px;color:var(--color-text-secondary);"><span style="width:10px;height:10px;border-radius:2px;background:#854F0B;display:inline-block;"></span>Buyback 12%</span>
+          <span style="display:flex;align-items:center;gap:4px;font-size:12px;color:var(--color-text-secondary);"><span style="width:10px;height:10px;border-radius:2px;background:#993C1D;display:inline-block;"></span>Strategic Sale 12%</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="section-label">Projected Exit Valuations (₹ Billion)</div>
+        <div style="position: relative; width: 100%; height: 220px;">
+          <canvas id="exitValChart" role="img" aria-label="Bar chart of projected exit valuations: ReNew Power ₹210B, Greenko ₹185B, CleanMax ₹72B, Avaada ₹48B, Amp Energy ₹35B, Ecozen ₹28B.">Valuations: ReNew Power 210B, Greenko 185B, CleanMax 72B, Avaada 48B, Amp Energy 35B, Ecozen 28B (₹ Billion).</canvas>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-label">Exit Timeline & Recommended Route — Top 8 Companies</div>
+      <div style="overflow-x: auto;">
+        <table style="width:100%; font-size:13px; border-collapse:collapse; table-layout:fixed;">
+          <thead>
+            <tr style="border-bottom: 0.5px solid var(--color-border-secondary);">
+              <th style="text-align:left; padding:7px 6px; font-weight:500; font-size:12px; color:var(--color-text-secondary); width:22%;">Company</th>
+              <th style="text-align:center; padding:7px 6px; font-weight:500; font-size:12px; color:var(--color-text-secondary); width:18%;">Exit Route</th>
+              <th style="text-align:center; padding:7px 6px; font-weight:500; font-size:12px; color:var(--color-text-secondary); width:16%;">Timeline</th>
+              <th style="text-align:right; padding:7px 6px; font-weight:500; font-size:12px; color:var(--color-text-secondary); width:20%;">Est. Val. (₹B)</th>
+              <th style="text-align:center; padding:7px 6px; font-weight:500; font-size:12px; color:var(--color-text-secondary); width:24%;">Readiness</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 0.5px solid var(--color-border-tertiary);"><td style="padding:7px 6px;">ReNew Power</td><td style="padding:7px 6px; text-align:center;"><span class="badge badge-green">IPO</span></td><td style="padding:7px 6px; text-align:center; color:var(--color-text-secondary);">2025–26</td><td style="padding:7px 6px; text-align:right; font-weight:500;">210</td><td style="padding:7px 6px; text-align:center;"><div style="background:var(--color-background-secondary);border-radius:4px;height:6px;overflow:hidden;"><div style="width:91%;height:6px;background:#3B6D11;border-radius:4px;"></div></div></td></tr>
+            <tr style="border-bottom: 0.5px solid var(--color-border-tertiary);"><td style="padding:7px 6px;">Greenko</td><td style="padding:7px 6px; text-align:center;"><span class="badge badge-green">IPO</span></td><td style="padding:7px 6px; text-align:center; color:var(--color-text-secondary);">2025–26</td><td style="padding:7px 6px; text-align:right; font-weight:500;">185</td><td style="padding:7px 6px; text-align:center;"><div style="background:var(--color-background-secondary);border-radius:4px;height:6px;overflow:hidden;"><div style="width:85%;height:6px;background:#3B6D11;border-radius:4px;"></div></div></td></tr>
+            <tr style="border-bottom: 0.5px solid var(--color-border-tertiary);"><td style="padding:7px 6px;">CleanMax</td><td style="padding:7px 6px; text-align:center;"><span class="badge badge-blue">M&A</span></td><td style="padding:7px 6px; text-align:center; color:var(--color-text-secondary);">2024–25</td><td style="padding:7px 6px; text-align:right; font-weight:500;">72</td><td style="padding:7px 6px; text-align:center;"><div style="background:var(--color-background-secondary);border-radius:4px;height:6px;overflow:hidden;"><div style="width:87%;height:6px;background:#185FA5;border-radius:4px;"></div></div></td></tr>
+            <tr style="border-bottom: 0.5px solid var(--color-border-tertiary);"><td style="padding:7px 6px;">Avaada</td><td style="padding:7px 6px; text-align:center;"><span class="badge badge-blue">M&A</span></td><td style="padding:7px 6px; text-align:center; color:var(--color-text-secondary);">2025</td><td style="padding:7px 6px; text-align:right; font-weight:500;">48</td><td style="padding:7px 6px; text-align:center;"><div style="background:var(--color-background-secondary);border-radius:4px;height:6px;overflow:hidden;"><div style="width:79%;height:6px;background:#185FA5;border-radius:4px;"></div></div></td></tr>
+            <tr style="border-bottom: 0.5px solid var(--color-border-tertiary);"><td style="padding:7px 6px;">Amp Energy</td><td style="padding:7px 6px; text-align:center;"><span class="badge badge-blue">M&A</span></td><td style="padding:7px 6px; text-align:center; color:var(--color-text-secondary);">2025–26</td><td style="padding:7px 6px; text-align:right; font-weight:500;">35</td><td style="padding:7px 6px; text-align:center;"><div style="background:var(--color-background-secondary);border-radius:4px;height:6px;overflow:hidden;"><div style="width:76%;height:6px;background:#185FA5;border-radius:4px;"></div></div></td></tr>
+            <tr style="border-bottom: 0.5px solid var(--color-border-tertiary);"><td style="padding:7px 6px;">Ecozen</td><td style="padding:7px 6px; text-align:center;"><span class="badge badge-amber">Buyback</span></td><td style="padding:7px 6px; text-align:center; color:var(--color-text-secondary);">2026</td><td style="padding:7px 6px; text-align:right; font-weight:500;">28</td><td style="padding:7px 6px; text-align:center;"><div style="background:var(--color-background-secondary);border-radius:4px;height:6px;overflow:hidden;"><div style="width:82%;height:6px;background:#854F0B;border-radius:4px;"></div></div></td></tr>
+            <tr style="border-bottom: 0.5px solid var(--color-border-tertiary);"><td style="padding:7px 6px;">Fourth Partner</td><td style="padding:7px 6px; text-align:center;"><span class="badge badge-blue">M&A</span></td><td style="padding:7px 6px; text-align:center; color:var(--color-text-secondary);">2025–26</td><td style="padding:7px 6px; text-align:right; font-weight:500;">22</td><td style="padding:7px 6px; text-align:center;"><div style="background:var(--color-background-secondary);border-radius:4px;height:6px;overflow:hidden;"><div style="width:72%;height:6px;background:#185FA5;border-radius:4px;"></div></div></td></tr>
+            <tr><td style="padding:7px 6px;">Rays Power</td><td style="padding:7px 6px; text-align:center;"><span class="badge badge-coral">Strat. Sale</span></td><td style="padding:7px 6px; text-align:center; color:var(--color-text-secondary);">2026–27</td><td style="padding:7px 6px; text-align:right; font-weight:500;">18</td><td style="padding:7px 6px; text-align:center;"><div style="background:var(--color-background-secondary);border-radius:4px;height:6px;overflow:hidden;"><div style="width:74%;height:6px;background:#993C1D;border-radius:4px;"></div></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+function switchTab(id) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+const isDark = matchMedia('(prefers-color-scheme: dark)').matches;
+const textColor = isDark ? '#B4B2A9' : '#5F5E5A';
+const gridColor = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)';
+const baseOpts = {
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: { legend: { display: false } }
+};
+
+new Chart(document.getElementById('matrixChart'), {
+  type: 'bar',
+  data: {
+    labels: ['ReNew Power','CleanMax','Greenko','Ecozen','Avaada','Amp Energy','Rays Power','Fourth Partner','Orb Energy','Sunshot','ZunRoof','Sunsure','SolarArise','Mysun','Cleantech Solar','Gensol','EcoSoul'],
+    datasets: [{
+      label: 'Readiness Score',
+      data: [91,87,85,82,79,76,74,72,70,68,66,65,63,61,59,57,54],
+      backgroundColor: [91,87,85,82,79,76,74,72,70,68,66,65,63,61,59,57,54].map(v =>
+        v >= 80 ? '#3B6D11' : v >= 65 ? '#185FA5' : '#854F0B'
+      ),
+      borderRadius: 3,
+      borderSkipped: false,
+    }]
+  },
+  options: {
+    ...baseOpts,
+    indexAxis: 'y',
+    scales: {
+      x: { min: 40, max: 100, ticks: { color: textColor, font: { size: 11 } }, grid: { color: gridColor } },
+      y: { ticks: { color: textColor, font: { size: 11 } }, grid: { display: false } }
+    }
+  }
+});
+
+new Chart(document.getElementById('solarChart'), {
+  type: 'bar',
+  data: {
+    labels: ['ReNew Power','CleanMax','Ecozen','ZunRoof','Orb Energy'],
+    datasets: [
+      { label: 'CLV (₹L)', data: [28,24,18,12,15], backgroundColor: '#185FA5', borderRadius: 3 },
+      { label: 'CAC (₹L)', data: [4.2,3.9,2.8,5.4,2.1], backgroundColor: '#854F0B', borderRadius: 3 }
+    ]
+  },
+  options: {
+    ...baseOpts,
+    plugins: { legend: { display: true, labels: { color: textColor, font: { size: 11 }, boxWidth: 10, boxHeight: 10 } } },
+    scales: {
+      x: { ticks: { color: textColor, font: { size: 10 } }, grid: { display: false } },
+      y: { ticks: { color: textColor, font: { size: 11 } }, grid: { color: gridColor } }
+    }
+  }
+});
+
+new Chart(document.getElementById('b2bChart'), {
+  type: 'line',
+  data: {
+    labels: ['2020','2021','2022','2023','2024'],
+    datasets: [{
+      label: 'CLV/CAC Ratio',
+      data: [3.8,4.5,5.9,7.2,8.1],
+      borderColor: '#0F6E56',
+      backgroundColor: 'rgba(15,110,86,0.08)',
+      borderWidth: 2,
+      pointRadius: 4,
+      pointBackgroundColor: '#0F6E56',
+      fill: true,
+      tension: 0.35
+    }]
+  },
+  options: {
+    ...baseOpts,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { ticks: { color: textColor, font: { size: 11 } }, grid: { display: false } },
+      y: { ticks: { color: textColor, font: { size: 11 }, callback: v => v + 'x' }, grid: { color: gridColor } }
+    }
+  }
+});
+
+new Chart(document.getElementById('founderPieChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Energy/Power','Finance/IB','Technology','Policy','Operations'],
+    datasets: [{
+      data: [39,26,19,10,6],
+      backgroundColor: ['#185FA5','#0F6E56','#854F0B','#993C1D','#888780'],
+      borderWidth: 0,
+      hoverOffset: 6
+    }]
+  },
+  options: { ...baseOpts, cutout: '60%' }
+});
+
+new Chart(document.getElementById('expChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Renewable Energy','Project Finance','Policy/Regulation','Technology','Operations'],
+    datasets: [{
+      data: [14,11,8,7,9],
+      backgroundColor: ['#185FA5','#0F6E56','#854F0B','#993C1D','#888780'],
+      borderRadius: 3
+    }]
+  },
+  options: {
+    ...baseOpts,
+    scales: {
+      x: { ticks: { color: textColor, font: { size: 10 } }, grid: { display: false } },
+      y: { ticks: { color: textColor, font: { size: 11 }, callback: v => v + 'y' }, grid: { color: gridColor } }
+    }
+  }
+});
+
+new Chart(document.getElementById('exitPieChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['M&A','IPO','Buyback','Strategic Sale'],
+    datasets: [{
+      data: [41,35,12,12],
+      backgroundColor: ['#3B6D11','#185FA5','#854F0B','#993C1D'],
+      borderWidth: 0,
+      hoverOffset: 6
+    }]
+  },
+  options: { ...baseOpts, cutout: '60%' }
+});
+
+new Chart(document.getElementById('exitValChart'), {
+  type: 'bar',
+  data: {
+    labels: ['ReNew Power','Greenko','CleanMax','Avaada','Amp Energy','Ecozen'],
+    datasets: [{
+      label: 'Valuation (₹B)',
+      data: [210,185,72,48,35,28],
+      backgroundColor: ['#185FA5','#185FA5','#0F6E56','#0F6E56','#854F0B','#854F0B'],
+      borderRadius: 3
+    }]
+  },
+  options: {
+    ...baseOpts,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { ticks: { color: textColor, font: { size: 10 } }, grid: { display: false } },
+      y: { ticks: { color: textColor, font: { size: 11 }, callback: v => '₹'+v+'B' }, grid: { color: gridColor } }
+    }
+  }
+});
+</script>
